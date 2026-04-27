@@ -1,0 +1,43 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  perspective: 1000px;
+}
+
+.carousel {
+  width: 300px;
+  height: 300px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: girarY 12s infinite linear;
+}
+
+.carousel img {
+  position: absolute;
+  width: 260px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  left: 20px;
+  top: 70px;
+}
+
+/* 5 imagens em círculo */
+.carousel img:nth-child(1) { transform: rotateY(0deg) translateZ(400px); }
+.carousel img:nth-child(2) { transform: rotateY(72deg) translateZ(400px); }
+.carousel img:nth-child(3) { transform: rotateY(144deg) translateZ(400px); }
+.carousel img:nth-child(4) { transform: rotateY(216deg) translateZ(400px); }
+.carousel img:nth-child(5) { transform: rotateY(288deg) translateZ(400px); }
+
+@keyframes girarY {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+.carousel:hover {
+  animation-play-state: paused;
+}
